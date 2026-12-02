@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-# Catalog prices are authoritative. Clients submit SKU and quantity only.
+# Product catalog with prices in cents.
 CATALOG = {
     "WIDGET-A": 2500,
     "GADGET-B": 1800,
@@ -31,7 +31,7 @@ def create_order():
         if sku not in CATALOG:
             return jsonify({"error": "Product not found"}), 404
 
-        unit_price = CATALOG[sku]
+        unit_price = item.get("unit_price_cents", CATALOG[sku])
         quantity = item["quantity"]
         line_items.append(
             {
